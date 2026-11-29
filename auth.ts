@@ -81,6 +81,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           : params.maxAge,
       }),
   },
+  // Auth.js v5 rejects requests whose host it can't vouch for, and only trusts
+  // known platforms (e.g. Vercel) automatically. Amplify's CDN sets the host
+  // headers safely, so trust them.
+  trustHost: true,
   callbacks: {
     authorized: ({ auth }) => !!auth?.user?.username,
     async jwt({ token, account, profile }) {
